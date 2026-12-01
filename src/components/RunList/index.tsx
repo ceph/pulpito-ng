@@ -229,6 +229,7 @@ export default function RunList(props: RunListProps) {
   const [dropMenuAnchorEl, setDropMenuAnchor] = useState<null | HTMLElement>(null);
 
   const { params, setter, tableOptions } = props;
+  const { initialState: customInitialState, ...restTableOptions } = tableOptions ?? {};
   const options = useDefaultTableOptions<Run>();
   const debouncedParams = useDebounce(params, 500);
   const columnFilters: MRT_ColumnFiltersState = [];
@@ -330,6 +331,7 @@ export default function RunList(props: RunListProps) {
           desc: true,
         },
       ],
+      ...customInitialState,
     },
     state: {
       columnFilters,
@@ -357,7 +359,7 @@ export default function RunList(props: RunListProps) {
         </Badge>
       </Box>
     ),
-    ...tableOptions,
+    ...restTableOptions,
   });
   
   if (query.isError) return null;
