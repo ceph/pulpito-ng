@@ -14,7 +14,19 @@ export default function Queue() {
   const tableOptions = {
     enableFilters: false,
     enablePagination: false,
-  }
+    initialState: {
+      sorting: [
+        {
+          id: "priority",
+          desc: false,
+        },
+        {
+          id: "scheduled",
+          desc: true,
+        },
+      ],
+    },
+  };
   return (
     <div>
       <Helmet>
