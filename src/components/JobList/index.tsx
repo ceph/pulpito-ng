@@ -71,6 +71,12 @@ const columns: MRT_ColumnDef<Job>[] = [
     },
   },
   {
+    header: "priority",
+    accessorKey: "priority",
+    size: 85,
+    enableColumnFilter: false,
+  },
+  {
     header: "tasks",
     id: "tasks",
     accessorFn: (row: Job) => {
