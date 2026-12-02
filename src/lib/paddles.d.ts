@@ -49,6 +49,7 @@ export type Job = {
   os_type: string;
   os_version: string;
   owner: string;
+  priority: number;
 };
 
 export type NodeRoles = string[];
