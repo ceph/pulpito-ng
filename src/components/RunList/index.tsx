@@ -1,3 +1,4 @@
+import Timestamp from "../Timestamp";
 import { SetStateAction, useMemo } from 'react';
 import { useState } from "react";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
@@ -90,18 +91,16 @@ const _columns: MRT_ColumnDef<Run>[] = [
     id: "scheduled",
     header: "scheduled",
     accessorFn: (row: Run) => formatDate(row.scheduled),
+    Cell: ({ row }) => <Timestamp value={row.original.scheduled} />,
     filterVariant: 'date',
     sortingFn: "datetime",
-    Cell: ({ row }) => {
-      const date_: string[] = row.original.scheduled.split(" ");
-      return <div> {date_[0]} <br /> {date_[1]} </div>
-    },
     size: 35,
   },
   {
     id: "started",
     header: "started",
     accessorFn: (row: Run) => formatDate(row.started),
+    Cell: ({ row }) => <Timestamp value={row.original.started} />,
     enableColumnFilter: false,
     sortingFn: "datetime",
     size: 35,
@@ -110,6 +109,7 @@ const _columns: MRT_ColumnDef<Run>[] = [
     id: "posted",
     header: "updated",
     accessorFn: (row: Run) => formatDate(row.posted),
+    Cell: ({ row }) => <Timestamp value={row.original.posted} />,
     enableColumnFilter: false,
     sortingFn: "datetime",
     maxSize: 35,
