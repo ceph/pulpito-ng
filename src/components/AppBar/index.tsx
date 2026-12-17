@@ -1,3 +1,4 @@
+import Button from "@mui/material/Button";
 import { Link as RouterLink } from "react-router-dom";
 import { styled } from '@mui/material/styles';
 import IconButton from "@mui/material/IconButton";
@@ -47,6 +48,8 @@ const StyledMuiAppBar = styled(MuiAppBar)((
 }));
 
 type AppBarProps = {
+  localTime: boolean,
+  toggleTime: () => void,
   darkMode: Boolean,
   toggleDarkMode: React.MouseEventHandler<HTMLElement>,
   setDrawerOpen: Function,
@@ -88,6 +91,15 @@ export default function AppBar(props: AppBarProps) {
         <div>
           <Login />
         </div>
+        <Button
+          color="inherit"
+          onClick={props.toggleTime}
+          aria-label="Show table timestamps in local time"
+          aria-pressed={props.localTime}
+          title={props.localTime ? "Switch to UTC" : "Switch to local time"}
+        >
+          {props.localTime ? "Local" : "UTC"}
+        </Button>
         <IconButton onClick={props.toggleDarkMode} size="large">
           {props.darkMode ? <Brightness7Icon /> : <Brightness4Icon />}
         </IconButton>

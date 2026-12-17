@@ -1,3 +1,4 @@
+import Timestamp from "../Timestamp";
 import { ReactNode, useMemo } from "react";
 import DescriptionIcon from "@mui/icons-material/Description";
 import Typography from "@mui/material/Typography";
@@ -98,6 +99,7 @@ const columns: MRT_ColumnDef<Job>[] = [
     header: "posted",
     id: "posted",
     accessorFn: (row: Job) => formatDate(row.posted),
+    Cell: ({ row }) => <Timestamp value={row.original.posted} />,
     filterVariant: 'date',
     sortingFn: "datetime",
     size: 150,
@@ -106,6 +108,7 @@ const columns: MRT_ColumnDef<Job>[] = [
     header: "updated",
     id: "updated",
     accessorFn: (row: Job) => formatDate(row.updated),
+    Cell: ({ row }) => <Timestamp value={row.original.updated} />,
     filterVariant: 'date',
     sortingFn: "datetime",
     size: 150,
@@ -114,6 +117,7 @@ const columns: MRT_ColumnDef<Job>[] = [
     header: "started",
     id: "started",
     accessorFn: (row: Job) => formatDate(row.started),
+    Cell: ({ row }) => <Timestamp value={row.original.started} />,
     filterVariant: 'date',
     sortingFn: "datetime",
     size: 150,

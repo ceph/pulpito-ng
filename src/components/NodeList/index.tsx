@@ -1,3 +1,4 @@
+import Timestamp from "../Timestamp";
 import type { UseQueryResult } from "@tanstack/react-query";
 import {
   useMaterialReactTable,
@@ -44,6 +45,7 @@ export const columns: MRT_ColumnDef<Node>[] = [
     filterVariant: 'date',
     sortingFn: "datetime",
     accessorFn: (row: Node) => formatDate(row.locked_since),
+    Cell: ({ row }) => <Timestamp value={row.original.locked_since} />,
     size: 55,
     enableColumnFilter: false,
   },
