@@ -1,3 +1,4 @@
+import { LocalTime } from "./components/Timestamp";
 import { useState, MouseEventHandler } from "react";
 
 import { Routes, Route } from "react-router-dom";
@@ -24,6 +25,7 @@ type AppProps = {
 };
 
 function App(props: AppProps) {
+  const [localTime, setLocalTime] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   return (
     <div className="App">
@@ -32,6 +34,8 @@ function App(props: AppProps) {
       </Helmet>
       <header className="App-header">
         <AppBar
+          localTime={localTime}
+          toggleTime={() => setLocalTime(current => !current)}
           setDrawerOpen={setDrawerOpen}
           darkMode={props.darkMode}
           toggleDarkMode={props.toggleDarkMode}
@@ -40,19 +44,21 @@ function App(props: AppProps) {
       <Drawer drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
       <div className="App-body">
         <ErrorBoundary FallbackComponent={ErrorFallback} >
-          <Routes>
-            <Route path="/" element={<Runs />} />
-            <Route path="/nodes" element={<Nodes />} />
-            <Route path="/nodes/:name" element={<Node />} />
-            <Route path="/stats/nodes/jobs" element={<StatsNodesJobs />} />
-            <Route path="/stats/nodes/lock" element={<StatsNodesLock />} />
-            <Route path="/runs" element={<Runs />} />
-            <Route path="/runs/:name" element={<Run />} />
-            <Route path="/runs/:name/jobs/:job_id" element={<Job />} />
-            <Route path="/queue" element={<Queue />} />
-            <Route path="/:name" element={<Run />} />
-            <Route path="/:name/:job_id" element={<Job />} />
-          </Routes>
+          <LocalTime.Provider value={localTime}>
+            <Routes>
+              <Route path="/" element={<Runs />} />
+              <Route path="/nodes" element={<Nodes />} />
+              <Route path="/nodes/:name" element={<Node />} />
+              <Route path="/stats/nodes/jobs" element={<StatsNodesJobs />} />
+              <Route path="/stats/nodes/lock" element={<StatsNodesLock />} />
+              <Route path="/runs" element={<Runs />} />
+              <Route path="/runs/:name" element={<Run />} />
+              <Route path="/runs/:name/jobs/:job_id" element={<Job />} />
+              <Route path="/queue" element={<Queue />} />
+              <Route path="/:name" element={<Run />} />
+              <Route path="/:name/:job_id" element={<Job />} />
+            </Routes>
+          </LocalTime.Provider>
         </ErrorBoundary>
       </div>
     </div>
