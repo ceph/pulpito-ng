@@ -1,9 +1,13 @@
 import { format } from "date-fns";
 import convert from "color-convert";
 
-function formatDate(orig) {
+function formatDate(orig, local = false) {
   if (!orig) return "";
-  return format(new Date(orig), "yyyy-MM-dd HH:mm:ss");
+  // Paddles returns UTC timestamps without a zone. Respect explicit offsets too.
+  const iso = orig.replace(" ", "T");
+  const date = new Date(/(Z|[+-]\d\d:?\d\d)$/i.test(iso) ? iso : iso + "Z");
+  if (local) return format(date, "yyyy-MM-dd HH:mm:ss");
+  return date.toISOString().slice(0, 19).replace("T", " ");
 }
 
 function formatDay(orig) {
